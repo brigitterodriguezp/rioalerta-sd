@@ -1,0 +1,20 @@
+name = "rioalerta"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[triggers]
+crons = ["0 * * * *"]   # cada hora
+
+[vars]
+ALLOWED_ORIGIN = "https://SU-USUARIO.github.io"
+GEMINI_MODEL = "gemini-flash-lite-latest"
+
+[[kv_namespaces]]
+binding = "ESTADO"
+id = "PEGUE_AQUI_EL_ID_DEL_KV"
+
+# Secretos (no van en este archivo). Créelos con:
+#   npx wrangler secret put TELEGRAM_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID   (ej. @RioAlertaSD)
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put DEMO_PIN
